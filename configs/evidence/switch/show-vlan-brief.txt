@@ -1,0 +1,26 @@
+Device: Cisco Catalyst 2960CG
+Evidence: VLAN database and access-port assignment
+
+Command:
+show vlan brief
+
+Output:
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi0/9, Gi0/10
+10   VLAN10                           active    Gi0/2, Gi0/3, Gi0/4
+20   VLAN20                           active    Gi0/5, Gi0/6, Gi0/7
+1002 fddi-default                     act/unsup
+1003 token-ring-default               act/unsup
+1004 fddinet-default                  act/unsup
+1005 trnet-default                    act/unsup
+
+Analysis:
+
+- VLAN 1, VLAN 10 and VLAN 20 are present and active.
+- GigabitEthernet0/2 through GigabitEthernet0/4 are assigned as access ports in VLAN 10.
+- GigabitEthernet0/5 through GigabitEthernet0/7 are assigned as access ports in VLAN 20.
+- GigabitEthernet0/9 and GigabitEthernet0/10 remain in the default VLAN 1.
+- Trunk ports GigabitEthernet0/1 and GigabitEthernet0/8 do not appear in this output because `show vlan brief` lists access-port membership, not trunk VLAN membership.
+- VLANs 1002 through 1005 are legacy default VLANs automatically present on older Cisco switches and are not used by this lab.

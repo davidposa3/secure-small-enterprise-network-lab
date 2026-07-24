@@ -1,0 +1,23 @@
+Device: Cisco Autonomous Access Point
+Evidence: Connected wireless clients
+
+Command:
+show dot11 associations
+
+Output:
+
+802.11 Client Stations on Dot11Radio1:
+
+SSID [VLAN10-WIFI]:
+
+MAC Address    IP address       IPv6 address    Device    Name    Parent    State
+xxxx.xxxx.73f2 192.168.10.144   ::              unknown   -       self      Assoc
+xxxx.xxxx.2269 192.168.10.123   ::              unknown   -       self      Assoc
+
+Summary:
+
+- Two wireless clients were associated with Dot11Radio1.
+- Both clients were connected to SSID VLAN10-WIFI.
+- Both clients received IPv4 addresses from the 192.168.10.0/24 subnet.
+- The association state was Assoc, confirming successful wireless connectivity.
+- No clients were associated with VLAN20-WIFI at the time of collection.

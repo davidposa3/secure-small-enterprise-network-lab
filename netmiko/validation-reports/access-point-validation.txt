@@ -1,0 +1,14 @@
+SSH username: Connecting to lab-ap-01...
+
+Validation results:
+[PASS] BVI1 uses management IP 192.168.1.3
+[PASS] VLAN10-WIFI is configured
+[PASS] VLAN20-WIFI is configured
+[PASS] 2.4 GHz radio has VLAN 10 and VLAN 20 subinterfaces
+[PASS] 5 GHz radio has VLAN 10 and VLAN 20 subinterfaces
+[PASS] Ethernet trunk has VLAN 10 and VLAN 20 subinterfaces
+[PASS] ACL 99 permits the management subnet
+[PASS] ACL 99 permits VLAN 10
+[PASS] ACL 99 ends with a deny-any rule
+
+Summary: 9/9 checks passed.

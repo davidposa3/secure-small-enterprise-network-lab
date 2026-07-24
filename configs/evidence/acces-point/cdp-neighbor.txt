@@ -1,0 +1,52 @@
+Device: Cisco Autonomous Access Point
+Evidence: CDP neighbor discovery
+
+Command:
+show cdp neighbors detail
+
+Output:
+
+-------------------------
+Device ID: Switch
+
+Entry address(es):
+  IP address: 192.168.1.2
+
+Platform: cisco WS-C2960CG-8TC-L
+Capabilities: Switch IGMP
+
+Local interface:
+  GigabitEthernet0
+
+Neighbor port:
+  GigabitEthernet0/8
+
+Holdtime:
+  134 seconds
+
+Software:
+  Cisco IOS Software
+  C2960C Software (C2960c405ex-UNIVERSALK9-M)
+  Version 12.2(55.0.6)EX3
+
+Advertisement version:
+  2
+
+Native VLAN:
+  1
+
+Duplex:
+  full
+
+Management address:
+  192.168.1.2
+
+Analysis:
+
+- The access point discovered the Cisco Catalyst switch through CDP.
+- The AP interface GigabitEthernet0 is physically connected to switch port GigabitEthernet0/8.
+- The discovered switch model is Cisco WS-C2960CG-8TC-L.
+- The switch management address is 192.168.1.2.
+- Both devices report native VLAN 1 on the connection.
+- The link operates in full-duplex mode.
+- This output confirms the physical AP-to-switch connection documented in the network topology.

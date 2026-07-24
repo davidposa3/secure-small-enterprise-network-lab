@@ -1,0 +1,32 @@
+Device: Cisco Catalyst 2960CG
+Evidence: Dynamically learned MAC addresses
+
+Command:
+show mac address-table dynamic
+
+Output:
+
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+   1    xxxx.xxxx.c251    DYNAMIC     Gi0/1
+   1    xxxx.xxxx.d798    DYNAMIC     Gi0/8
+  10    xxxx.xxxx.73f2    DYNAMIC     Gi0/8
+  10    xxxx.xxxx.c251    DYNAMIC     Gi0/1
+  10    xxxx.xxxx.2269    DYNAMIC     Gi0/8
+
+Total Mac Addresses for this criterion: 5
+
+Analysis:
+
+- The switch dynamically learned MAC addresses in VLAN 1 and VLAN 10.
+- A MAC address was learned on Gi0/1 in VLAN 1, representing a device reachable through the router trunk.
+- The access point management MAC address was learned on Gi0/8 in VLAN 1.
+- Two wireless client MAC addresses were learned on Gi0/8 in VLAN 10.
+- The same VLAN 10 client MAC addresses previously appeared in the access point association table.
+- This confirms that VLAN 10 wireless client traffic is successfully bridged through the access point and received by the switch on trunk port Gi0/8.
+- A MAC address was also learned on Gi0/1 in VLAN 10, confirming that VLAN 10 traffic is forwarded toward the router trunk.
+- No VLAN 20 client MAC addresses were present when the command was collected.
+- Client and infrastructure MAC addresses were partially anonymized before publication.

@@ -1,0 +1,36 @@
+Device: Cisco Autonomous Access Point
+Evidence: Management interface configuration
+
+Command:
+show running-config | section ^interface BVI1
+
+Output:
+
+interface BVI1
+ mac-address xxxx.xxxx.xxxx
+ ip address 192.168.1.3 255.255.255.0
+ ipv6 address dhcp
+ ipv6 address autoconfig
+ ipv6 enable
+
+Analysis:
+
+- BVI1 is the Layer 3 management interface of the access point.
+- The access point management IPv4 address is 192.168.1.3/24.
+- The management interface belongs to the 192.168.1.0/24 management network.
+- IPv6 automatic configuration is enabled.
+- The physical MAC address was anonymized before publication.
+
+
+========================================
+Command:
+show running-config | include ^ip default-gateway
+
+Output:
+
+ip default-gateway 192.168.1.1
+
+Analysis:
+
+- The access point uses 192.168.1.1 as its default gateway.
+- This allows the AP management interface, 192.168.1.3/24, to communicate with devices outside the local 192.168.1.0/24 subnet.

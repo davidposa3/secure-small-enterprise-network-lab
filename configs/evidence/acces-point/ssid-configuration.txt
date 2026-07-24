@@ -1,0 +1,30 @@
+Device: Cisco Autonomous Access Point
+Evidence: Wireless SSID configuration
+
+Command:
+show running-config | section ^dot11 ssid
+
+Output:
+
+dot11 ssid VLAN10-WIFI
+ vlan 10
+ authentication open
+ authentication key-management wpa version 2
+ mbssid guest-mode
+ wpa-psk ascii <REDACTED>
+
+dot11 ssid VLAN20-WIFI
+ vlan 20
+ authentication open
+ authentication key-management wpa version 2
+ mbssid guest-mode
+ wpa-psk ascii <REDACTED>
+
+Analysis:
+
+- SSID VLAN10-WIFI is mapped to VLAN 10.
+- SSID VLAN20-WIFI is mapped to VLAN 20.
+- Both SSIDs use WPA2 key management.
+- AES-CCMP encryption is configured separately on the radio interfaces.
+- mbssid guest-mode makes both SSIDs visible to wireless clients.
+- Wireless pre-shared keys were removed from the public evidence file.

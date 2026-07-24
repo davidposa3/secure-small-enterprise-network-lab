@@ -1,0 +1,90 @@
+Device: Cisco Autonomous Access Point
+Evidence: SSH service status
+
+Command:
+show ip ssh
+
+Output:
+
+SSH Enabled - version 2.0
+Authentication methods: publickey, keyboard-interactive, password
+Authentication Publickey Algorithms: x509v3-ssh-rsa, ssh-rsa
+Hostkey Algorithms: x509v3-ssh-rsa, ssh-rsa
+Encryption Algorithms: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc,
+                       3des-cbc, aes192-cbc, aes256-cbc
+MAC Algorithms: hmac-sha1, hmac-sha1-96
+Authentication timeout: 120 seconds
+Authentication retries: 3
+Minimum expected Diffie-Hellman key size: 1024 bits
+
+SSH public host-key output omitted for readability.
+
+Analysis:
+
+- The SSH service is enabled.
+- The access point is configured to use SSH version 2.0.
+- Password, keyboard-interactive and public-key authentication methods are supported.
+- The authentication timeout is 120 seconds.
+- A maximum of three authentication attempts is permitted.
+- The device uses older SSH algorithms because of its legacy IOS version.
+- Administrative access is further restricted through ACL 99 on the VTY lines.
+========================================
+Command:
+show access-lists 99
+
+Output:
+
+Standard IP access list 99
+    10 permit 192.168.1.0, wildcard bits 0.0.0.255
+    20 permit 192.168.10.0, wildcard bits 0.0.0.255 (4 matches)
+    30 deny any
+
+Analysis:
+
+- ACL 99 permits management access from the 192.168.1.0/24 network.
+- ACL 99 permits management access from the 192.168.10.0/24 network.
+- All other source networks are explicitly denied.
+- The counter on sequence 20 shows that four packets from the 192.168.10.0/24 network matched the permit rule.
+- VLAN 20 clients in the 192.168.20.0/24 subnet are not permitted by this ACL.
+
+========================================
+Command:
+show running-config | section ^line vty
+
+Output:
+
+line vty 0 4
+ access-class 99 in
+ login local
+ transport input all
+
+Analysis:
+
+- ACL 99 is applied inbound to all VTY management sessions.
+- Remote users must authenticate using the local username database.
+- The source address is checked against ACL 99 before management access is permitted.
+- VLAN 1 and VLAN 10 are permitted by ACL 99.
+- VLAN 20 and all other source networks are denied.
+- The current configuration permits all remote-access protocols supported by the VTY lines.
+- Restricting the configuration to `transport input ssh` would provide stronger hardening, but this evidence file records the current operational configuration.
+
+========================================
+Command:
+show ssh
+
+Output:
+
+Connection Version Mode Encryption  Hmac        State             Username
+0          2.0     IN   aes128-ctr  hmac-sha1   Session started   admin
+0          2.0     OUT  aes128-ctr  hmac-sha1   Session started   admin
+
+%No SSHv1 server connections running.
+
+Analysis:
+
+- An active SSH version 2.0 session was established using the local user `admin`.
+- The session uses AES-128-CTR encryption.
+- The session uses HMAC-SHA1 for integrity verification.
+- Both inbound and outbound SSH channels are active.
+- No SSH version 1 sessions are running.
+- This confirms that remote management of the access point is currently performed through SSHv2.

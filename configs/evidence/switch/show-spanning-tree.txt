@@ -1,0 +1,71 @@
+Device: Cisco Catalyst 2960CG
+Evidence: Spanning Tree Protocol state
+
+Command:
+show spanning-tree
+
+Output:
+
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32769
+             Address     xxxx.xxxx.xxxx
+             This bridge is the root
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32769  (priority 32768 sys-id-ext 1)
+             Address     xxxx.xxxx.xxxx
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  300 sec
+
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/1               Desg FWD 4         128.1    P2p
+Gi0/8               Desg FWD 4         128.8    P2p
+
+
+VLAN0010
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32778
+             Address     xxxx.xxxx.xxxx
+             This bridge is the root
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+             Address     xxxx.xxxx.xxxx
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  300 sec
+
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/1               Desg FWD 4         128.1    P2p
+Gi0/8               Desg FWD 4         128.8    P2p
+
+
+VLAN0020
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32788
+             Address     xxxx.xxxx.xxxx
+             This bridge is the root
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)
+             Address     xxxx.xxxx.xxxx
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  300 sec
+
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/1               Desg FWD 4         128.1    P2p
+Gi0/8               Desg FWD 4         128.8    P2p
+
+Analysis:
+
+- Spanning Tree Protocol is enabled for VLAN 1, VLAN 10 and VLAN 20.
+- The Cisco Catalyst switch is the root bridge for all three VLANs.
+- Gi0/1 and Gi0/8 are designated forwarding ports in every VLAN.
+- No port is currently blocked by spanning tree.
+- Both active trunk links have a path cost of 4, consistent with Gigabit Ethernet links.
+- Because the lab contains only one switch, there is no redundant Layer 2 path and therefore no blocking port is required.
+- STP still protects the Layer 2 topology if an accidental loop is introduced.
+- The bridge MAC address was anonymized before publication.

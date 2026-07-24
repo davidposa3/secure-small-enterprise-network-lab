@@ -1,0 +1,33 @@
+Device: Cisco Catalyst 2960CG
+Evidence: Port-security status on access port GigabitEthernet0/2
+
+Command:
+show port-security interface GigabitEthernet0/2
+
+Output:
+
+Port Security              : Enabled
+Port Status                : Secure-down
+Violation Mode             : Shutdown
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 0
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 0
+Last Source Address:Vlan   : 0000.0000.0000:0
+Security Violation Count   : 0
+
+Analysis:
+
+- Port security is enabled on GigabitEthernet0/2.
+- The port permits a maximum of one secure MAC address.
+- The configured violation action is shutdown.
+- If more than one MAC address is detected, the port can be placed into an error-disabled state.
+- The current status is Secure-down because no device is physically connected to the port.
+- Secure-down does not indicate a security violation.
+- No secure MAC address has been learned or manually configured.
+- No port-security violations have occurred.
+- Sticky MAC address learning is not currently configured.
+- Port security is currently enabled only on GigabitEthernet0/2 in the documented switch configuration.

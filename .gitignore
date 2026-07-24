@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+.env
+netmiko/backups/
+.DS_Store

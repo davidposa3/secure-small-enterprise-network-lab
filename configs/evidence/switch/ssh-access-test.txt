@@ -1,0 +1,68 @@
+Device: Cisco Catalyst 2960CG
+Evidence: SSH service status
+
+Command:
+show ip ssh
+
+Output:
+
+SSH Enabled - version 2.0
+Authentication timeout: 120 secs
+Authentication retries: 3
+
+Analysis:
+
+- The SSH service is enabled on the switch.
+- The switch uses SSH version 2.0.
+- The authentication timeout is 120 seconds.
+- A maximum of three authentication attempts is allowed.
+- Remote management is restricted by ACL 99 on the VTY lines.
+
+========================================
+Command:
+show running-config | begin line vty
+
+Output:
+
+line vty 0 4
+ access-class 99 in
+ login local
+ transport input ssh
+
+line vty 5 15
+ access-class 99 in
+ login local
+ transport input ssh
+!
+end
+
+Analysis:
+
+- ACL 99 is applied inbound to all VTY lines.
+- Remote administrators must authenticate using the switch local user database.
+- Only SSH is accepted for remote management.
+- Telnet access is disabled because `transport input ssh` permits only SSH.
+- ACL 99 permits management connections from 192.168.1.0/24 and 192.168.10.0/24.
+- Sources from VLAN 20 and all other networks are denied.
+- The policy is consistently applied to VTY lines 0 through 15.
+
+========================================
+Command:
+show ssh
+
+Output:
+
+%No SSHv1 server connections running.
+
+Connection Version Mode Encryption  Hmac        State             Username
+0          2.0     IN   aes128-cbc  hmac-sha1   Session started   admin
+0          2.0     OUT  aes128-cbc  hmac-sha1   Session started   admin
+
+Analysis:
+
+- An active SSH version 2.0 session was established using the local user `admin`.
+- Both inbound and outbound SSH channels are active.
+- No SSH version 1 sessions are running.
+- The session uses AES-128-CBC encryption and HMAC-SHA1 integrity verification.
+- These algorithms are considered legacy by modern standards, but they reflect the capabilities of the older Cisco IOS version used by this laboratory switch.
+- This output confirms that the switch is being managed remotely through SSH rather than Telnet.

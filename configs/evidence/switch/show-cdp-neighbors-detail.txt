@@ -1,0 +1,58 @@
+Device: Cisco Catalyst 2960CG
+Evidence: CDP neighbor discovery
+
+Command:
+show cdp neighbors detail
+
+Output:
+
+-------------------------
+Device ID: ap.ap
+
+Entry address(es):
+  IP address: 192.168.1.3
+  IPv6 address: <REDACTED-LINK-LOCAL>
+
+Platform:
+  cisco AIR-SAP1702I-E-K9
+
+Capabilities:
+  Trans-Bridge Source-Route-Bridge IGMP
+
+Local switch interface:
+  GigabitEthernet0/8
+
+Neighbor interface:
+  GigabitEthernet0
+
+Holdtime:
+  150 seconds
+
+Software:
+  Cisco IOS Software
+  C1700 Software (AP3G2-K9W7-M)
+  Version 15.3(3)JD3
+
+Advertisement version:
+  2
+
+Duplex:
+  full
+
+Power information:
+  Power drawn: 15.400 Watts
+  Requested power levels: 15.400 W and 13.000 W
+
+Management address:
+  192.168.1.3
+
+Analysis:
+
+- The switch discovered the Cisco autonomous access point through CDP.
+- The discovered access point model is Cisco AIR-SAP1702I-E-K9.
+- Switch port GigabitEthernet0/8 is physically connected to access point interface GigabitEthernet0.
+- The access point management IPv4 address is 192.168.1.3.
+- The link is operating in full-duplex mode.
+- The access point advertises a power draw of approximately 15.4 watts through CDP.
+- The output confirms the physical switch-to-access-point connection used in the topology documentation.
+- The IPv6 link-local address was removed because it contains device-specific interface information.

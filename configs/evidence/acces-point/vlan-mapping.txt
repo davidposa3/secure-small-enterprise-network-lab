@@ -1,0 +1,113 @@
+Device: Cisco Autonomous Access Point
+Evidence: Wireless VLAN mapping on Dot11Radio0
+
+Command:
+show running-config | section ^interface Dot11Radio0
+
+Output:
+
+interface Dot11Radio0
+ no ip address
+ !
+ encryption vlan 10 mode ciphers aes-ccm
+ !
+ encryption vlan 20 mode ciphers aes-ccm
+ !
+ ssid VLAN10-WIFI
+ !
+ ssid VLAN20-WIFI
+ !
+ antenna gain 0
+ stbc
+ station-role root
+ bridge-group 1
+ bridge-group 1 subscriber-loop-control
+ bridge-group 1 spanning-disabled
+ bridge-group 1 block-unknown-source
+ no bridge-group 1 source-learning
+ no bridge-group 1 unicast-flooding
+
+interface Dot11Radio0.10
+ encapsulation dot1Q 10
+ bridge-group 10
+ bridge-group 10 subscriber-loop-control
+ bridge-group 10 spanning-disabled
+ bridge-group 10 block-unknown-source
+ no bridge-group 10 source-learning
+ no bridge-group 10 unicast-flooding
+
+interface Dot11Radio0.20
+ encapsulation dot1Q 20
+ bridge-group 20
+ bridge-group 20 subscriber-loop-control
+ bridge-group 20 spanning-disabled
+ bridge-group 20 block-unknown-source
+ no bridge-group 20 source-learning
+ no bridge-group 20 unicast-flooding
+
+Analysis:
+
+- Dot11Radio0 carries both wireless SSIDs.
+- VLAN 10 traffic is processed through subinterface Dot11Radio0.10.
+- Dot11Radio0.10 uses IEEE 802.1Q tagging for VLAN 10.
+- VLAN 10 wireless traffic is assigned to bridge-group 10.
+- VLAN 20 traffic is processed through subinterface Dot11Radio0.20.
+- Dot11Radio0.20 uses IEEE 802.1Q tagging for VLAN 20.
+- VLAN 20 wireless traffic is assigned to bridge-group 20.
+- AES-CCMP encryption is enabled for both VLAN 10 and VLAN 20.
+
+========================================
+Command:
+show running-config | section ^interface GigabitEthernet0
+
+Output:
+
+interface GigabitEthernet0
+ no ip address
+ duplex auto
+ speed auto
+ bridge-group 1
+ bridge-group 1 spanning-disabled
+ no bridge-group 1 source-learning
+
+interface GigabitEthernet0.10
+ encapsulation dot1Q 10
+ bridge-group 10
+ bridge-group 10 spanning-disabled
+ no bridge-group 10 source-learning
+
+interface GigabitEthernet0.20
+ encapsulation dot1Q 20
+ bridge-group 20
+ bridge-group 20 spanning-disabled
+ no bridge-group 20 source-learning
+
+Analysis:
+
+- GigabitEthernet0 is the active wired uplink toward the switch.
+- Untagged/native VLAN 1 traffic is assigned to bridge-group 1.
+- GigabitEthernet0.10 carries tagged VLAN 10 traffic.
+- GigabitEthernet0.10 is assigned to bridge-group 10.
+- GigabitEthernet0.20 carries tagged VLAN 20 traffic.
+- GigabitEthernet0.20 is assigned to bridge-group 20.
+- Bridge-group 10 connects VLAN 10 wireless traffic from Dot11Radio subinterfaces to the Ethernet trunk.
+- Bridge-group 20 connects VLAN 20 wireless traffic from Dot11Radio subinterfaces to the Ethernet trunk.
+
+Traffic mapping:
+
+VLAN10-WIFI
+→ Dot11Radio0.10 / Dot11Radio1.10
+→ bridge-group 10
+→ GigabitEthernet0.10
+→ 802.1Q VLAN 10 trunk toward the switch
+
+VLAN20-WIFI
+→ Dot11Radio0.20 / Dot11Radio1.20
+→ bridge-group 20
+→ GigabitEthernet0.20
+→ 802.1Q VLAN 20 trunk toward the switch
+
+AP management traffic
+→ BVI1 / bridge-group 1
+→ GigabitEthernet0
+→ native VLAN 1 toward the switch

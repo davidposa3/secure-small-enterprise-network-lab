@@ -1,0 +1,12 @@
+SSH username: Connecting to lab-sw-01...
+
+Validation results:
+[PASS] VLAN 10 contains ports Gi0/2, Gi0/3 and Gi0/4
+[PASS] VLAN 20 contains ports Gi0/5, Gi0/6 and Gi0/7
+[PASS] Gi0/1 and Gi0/8 are operational trunk ports
+[PASS] Trunks carry VLANs 1, 10 and 20
+[PASS] ACL 99 permits the management subnet
+[PASS] ACL 99 permits VLAN 10
+[PASS] ACL 99 ends with a deny-any rule
+
+Summary: 7/7 checks passed.

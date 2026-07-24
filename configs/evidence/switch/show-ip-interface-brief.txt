@@ -1,0 +1,30 @@
+Device: Cisco Catalyst 2960CG
+Evidence: Layer 3 management interface and physical interface status
+
+Command:
+show ip interface brief
+
+Output:
+
+Interface              IP-Address      OK? Method Status                Protocol
+Vlan1                  192.168.1.2     YES NVRAM  up                    up
+GigabitEthernet0/1     unassigned      YES unset  up                    up
+GigabitEthernet0/2     unassigned      YES unset  down                  down
+GigabitEthernet0/3     unassigned      YES unset  down                  down
+GigabitEthernet0/4     unassigned      YES unset  down                  down
+GigabitEthernet0/5     unassigned      YES unset  down                  down
+GigabitEthernet0/6     unassigned      YES unset  down                  down
+GigabitEthernet0/7     unassigned      YES unset  down                  down
+GigabitEthernet0/8     unassigned      YES unset  up                    up
+GigabitEthernet0/9     unassigned      YES unset  down                  down
+GigabitEthernet0/10    unassigned      YES unset  down                  down
+
+Analysis:
+
+- VLAN 1 is the switch management SVI.
+- The switch management address is 192.168.1.2/24.
+- The VLAN 1 interface is operational at both the interface and protocol levels.
+- GigabitEthernet0/1 is operational and connects the switch to the router.
+- GigabitEthernet0/8 is operational and connects the switch to the access point.
+- GigabitEthernet0/2 through GigabitEthernet0/7 were not physically connected when the command was collected.
+- The physical switch ports do not have Layer 3 IP addresses because the Cisco Catalyst 2960 operates primarily as a Layer 2 switch in this lab.

@@ -1,0 +1,22 @@
+Device: Cisco Catalyst 2960CG
+Evidence: Management access control list
+
+Command:
+show access-lists 99
+
+Output:
+
+Standard IP access list 99
+    10 permit 192.168.1.0, wildcard bits 0.0.0.255
+    20 permit 192.168.10.0, wildcard bits 0.0.0.255 (6 matches)
+    30 deny any
+
+Analysis:
+
+- ACL 99 permits management access from the 192.168.1.0/24 network.
+- ACL 99 permits management access from the 192.168.10.0/24 network.
+- All other source networks are explicitly denied.
+- The six matches on sequence 20 confirm that management traffic from VLAN 10 reached and matched the permit rule.
+- Clients in VLAN 20, using the 192.168.20.0/24 subnet, are not permitted by this ACL.
+- This ACL is applied to the switch VTY lines and protects remote administrative access such as SSH.
+- The ACL does not control normal inter-VLAN user traffic; that policy must be implemented on the router or firewall.

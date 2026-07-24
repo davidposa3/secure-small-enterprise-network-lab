@@ -1,0 +1,31 @@
+Device: Cisco Catalyst 2960CG
+Evidence: Physical interface status, VLAN assignment and link negotiation
+
+Command:
+show interfaces status
+
+Output:
+
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi0/1     trunk router       connected    trunk      a-full a-1000 10/100/1000BaseTX
+Gi0/2     ACCES_VLAN10       notconnect   10           auto   auto 10/100/1000BaseTX
+Gi0/3     ACCES_VLAN10       notconnect   10           auto   auto 10/100/1000BaseTX
+Gi0/4     ACCES_VLAN10       notconnect   10           auto   auto 10/100/1000BaseTX
+Gi0/5     ACCES_VLAN20       notconnect   20           auto   auto 10/100/1000BaseTX
+Gi0/6     ACCES_VLAN20       notconnect   20           auto   auto 10/100/1000BaseTX
+Gi0/7     ACCES_VLAN20       notconnect   20           auto   auto 10/100/1000BaseTX
+Gi0/8     TRUNK_ACCES_POINT  connected    trunk      a-full a-1000 10/100/1000BaseTX
+Gi0/9                        notconnect   1            auto   auto Not Present
+Gi0/10                       notconnect   1            auto   auto Not Present
+
+Analysis:
+
+- GigabitEthernet0/1 is connected to the router and operates as a trunk.
+- GigabitEthernet0/1 negotiated full duplex at 1 Gbps.
+- GigabitEthernet0/8 is connected to the access point and operates as a trunk.
+- GigabitEthernet0/8 negotiated full duplex at 1 Gbps.
+- GigabitEthernet0/2 through GigabitEthernet0/4 are configured as VLAN 10 access ports.
+- GigabitEthernet0/5 through GigabitEthernet0/7 are configured as VLAN 20 access ports.
+- No endpoint was physically connected to the access ports when the command was collected.
+- GigabitEthernet0/9 and GigabitEthernet0/10 had no usable physical module or connection present at the time of collection.
+- Both active uplinks were operating without a duplex or speed mismatch.

@@ -1,0 +1,34 @@
+Device: Cisco Catalyst 2960CG
+Evidence: 802.1Q trunk status and VLAN forwarding
+
+Command:
+show interfaces trunk
+
+Output:
+
+Port        Mode             Encapsulation  Status        Native vlan
+Gi0/1       on               802.1q         trunking      1
+Gi0/8       on               802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gi0/1       1,10,20
+Gi0/8       1,10,20
+
+Port        Vlans allowed and active in management domain
+Gi0/1       1,10,20
+Gi0/8       1,10,20
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gi0/1       1,10,20
+Gi0/8       1,10,20
+
+Analysis:
+
+- GigabitEthernet0/1 and GigabitEthernet0/8 are operating as active 802.1Q trunk links.
+- GigabitEthernet0/1 is the trunk connection toward the router.
+- GigabitEthernet0/8 is the trunk connection toward the access point.
+- Both trunks use VLAN 1 as the native VLAN.
+- VLANs 1, 10 and 20 are explicitly allowed on both trunk links.
+- VLANs 1, 10 and 20 are active and currently forwarding through spanning tree.
+- No allowed VLAN is currently pruned or blocked on either trunk.
+- The output confirms end-to-end VLAN transport between the router, switch and access point.
